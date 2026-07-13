@@ -1,10 +1,10 @@
 terraform {
   backend "s3" {
-    bucket         = "socialflow-terraform-state"
+    bucket         = "media-analytics-terraform-state"
     key            = "env/dev/terraform.tfstate"
     region         = "us-east-1"
     encrypt        = true
-    dynamodb_table = "socialflow-terraform-locks"
+    dynamodb_table = "media-analytics-terraform-locks"
   }
 }
 
@@ -12,7 +12,7 @@ provider "aws" {
   region = var.aws_region
   default_tags {
     tags = {
-      Project     = "socialflow"
+      Project     = "media-analytics"
       Environment = "dev"
       ManagedBy   = "terraform"
     }
@@ -28,7 +28,7 @@ module "networking" {
 module "s3" {
   source      = "../../modules/s3"
   env         = "dev"
-  bucket_name = "socialflow-dev-assets-${var.account_id}"
+  bucket_name = "media-analytics-dev-assets-${var.account_id}"
 }
 
 module "ecs" {

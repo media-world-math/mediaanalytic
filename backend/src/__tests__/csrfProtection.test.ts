@@ -141,7 +141,7 @@ describe('csrfProtection middleware', () => {
 
     it('rejects a subdomain of an allowed origin', () => {
       const next = jest.fn() as unknown as NextFunction;
-      const req = makeReq({ headers: { origin: 'https://sub.socialflow.app' } });
+      const req = makeReq({ headers: { origin: 'https://sub.media-analytics.app' } });
       const { res, status } = makeRes();
 
       csrfProtection(req, res, next);
@@ -153,7 +153,7 @@ describe('csrfProtection middleware', () => {
     it('rejects http:// variant of an https-only allowed origin', () => {
       process.env.NODE_ENV = 'production';
       const next = jest.fn() as unknown as NextFunction;
-      const req = makeReq({ headers: { origin: 'http://socialflow.app' } });
+      const req = makeReq({ headers: { origin: 'http://media-analytics.app' } });
       const { res, status } = makeRes();
 
       csrfProtection(req, res, next);
@@ -251,9 +251,9 @@ describe('csrfProtection middleware', () => {
       process.env.NODE_ENV = 'production';
     });
 
-    it('allows https://socialflow.app', () => {
+    it('allows https://media-analytics.app', () => {
       const next = jest.fn() as unknown as NextFunction;
-      const req = makeReq({ headers: { origin: 'https://socialflow.app' } });
+      const req = makeReq({ headers: { origin: 'https://media-analytics.app' } });
       const { res } = makeRes();
 
       csrfProtection(req, res, next);
@@ -261,9 +261,9 @@ describe('csrfProtection middleware', () => {
       expect(next).toHaveBeenCalledTimes(1);
     });
 
-    it('allows https://www.socialflow.app', () => {
+    it('allows https://www.media-analytics.app', () => {
       const next = jest.fn() as unknown as NextFunction;
-      const req = makeReq({ headers: { origin: 'https://www.socialflow.app' } });
+      const req = makeReq({ headers: { origin: 'https://www.media-analytics.app' } });
       const { res } = makeRes();
 
       csrfProtection(req, res, next);

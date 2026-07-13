@@ -13,7 +13,7 @@ import { softDeleteMiddleware } from '../../middleware/prismaSoftDelete';
 const DATABASE_URL =
   process.env.TEST_DATABASE_URL ??
   process.env.DATABASE_URL ??
-  'postgresql://postgres:postgres@localhost:5432/socialflow_test';
+  'postgresql://postgres:postgres@localhost:5432/media_analytics_test';
 
 export function createTestPrisma(): PrismaClient {
   const client = new PrismaClient({

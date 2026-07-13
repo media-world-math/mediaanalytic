@@ -27,7 +27,7 @@ const requireConfirmation = (shouldConfirm: boolean, message: string): void => {
 const program = new Command();
 
 program
-  .name('socialflow-admin')
+  .name('media-analytics-admin')
   .description('Administrative CLI for backend maintenance tasks.')
   .showHelpAfterError()
   .hook('preAction', (_, command) => {

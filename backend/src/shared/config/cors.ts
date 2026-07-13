@@ -9,8 +9,8 @@ import { CorsOptions } from 'cors';
  */
 const ALLOWED_ORIGINS: Record<string, string[]> = {
   local: ['http://localhost:3000', 'http://localhost:5173', 'http://127.0.0.1:3000'],
-  staging: ['https://staging.socialflow.app'],
-  prod: ['https://socialflow.app', 'https://www.socialflow.app'],
+  staging: ['https://staging.media-analytics.app'],
+  prod: ['https://media-analytics.app', 'https://www.media-analytics.app'],
 };
 
 const env = process.env.NODE_ENV ?? 'local';

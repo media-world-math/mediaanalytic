@@ -15,8 +15,8 @@ This implementation hardens the migration service with lock and checksum safety 
 Added new constants for lock and metadata management:
 
 ```typescript
-export const ADMIN_MIGRATIONS_LOCK_KEY = 'socialflow:admin:migrations:lock';
-export const ADMIN_MIGRATIONS_METADATA_KEY = 'socialflow:admin:migrations:metadata';
+export const ADMIN_MIGRATIONS_LOCK_KEY = 'media-analytics:admin:migrations:lock';
+export const ADMIN_MIGRATIONS_METADATA_KEY = 'media-analytics:admin:migrations:metadata';
 export const MIGRATION_LOCK_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes
 export const MIGRATION_LOCK_RETRY_INTERVAL_MS = 100;
 export const MIGRATION_LOCK_MAX_RETRIES = 300; // 30 seconds total
@@ -376,7 +376,7 @@ const result = await runMigrations(
 ### Step 3: Verify Metadata
 ```bash
 # Inspect Redis:
-HGETALL socialflow:admin:migrations:metadata
+HGETALL media-analytics:admin:migrations:metadata
 
 # Should show checksum + timestamps for all applied migrations
 ```
@@ -432,7 +432,7 @@ If lock mechanism causes issues:
 
 2. **Remove metadata** (if corrupted):
    ```bash
-   redis-cli DEL socialflow:admin:migrations:metadata
+   redis-cli DEL media-analytics:admin:migrations:metadata
    ```
 
 3. **Revert to previous version**:

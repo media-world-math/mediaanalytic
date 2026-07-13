@@ -5,7 +5,7 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      app: socialflow-backend
+      app: media-analytics-backend
   policyTypes:
     - Ingress
   ingress:

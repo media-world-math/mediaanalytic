@@ -5,7 +5,7 @@ import { softDeleteMiddleware } from '../middleware/prismaSoftDelete';
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
-const tracer = trace.getTracer('socialflow-db');
+const tracer = trace.getTracer('media-analytics-db');
 
 // Models that should be scoped to an organization
 export const ORG_SCOPED_MODELS = new Set([

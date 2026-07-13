@@ -78,11 +78,11 @@ const envSchema = z.object({
   STRIPE_WEBHOOK_SECRET: z.string().optional(),
 
   // ── Observability ─────────────────────────────────────────────────────────
-  OTEL_SERVICE_NAME: z.string().min(1, 'OTEL_SERVICE_NAME is required').default('socialflow-backend'),
+  OTEL_SERVICE_NAME: z.string().min(1, 'OTEL_SERVICE_NAME is required').default('media-analytics-backend'),
   OTEL_EXPORTER: z.enum(['jaeger', 'honeycomb', 'otlp']).default('jaeger'),
   JAEGER_ENDPOINT: z.string().url('JAEGER_ENDPOINT must be a valid URL').default('http://localhost:14268/api/traces'),
   HONEYCOMB_API_KEY: z.string().optional(),
-  HONEYCOMB_DATASET: z.string().default('socialflow-ai-dashboard'),
+  HONEYCOMB_DATASET: z.string().default('media-analytics'),
   OTEL_EXPORTER_OTLP_ENDPOINT: z.string().url('OTEL_EXPORTER_OTLP_ENDPOINT must be a valid URL').default('http://localhost:4318/v1/traces'),
   OTEL_DEBUG: z
     .string()

@@ -31,8 +31,8 @@ if (config.ELASTICSEARCH_URL) {
 
     const esTransport = new ElasticsearchTransport({
       level: config.LOG_LEVEL,
-      indexPrefix: process.env.ELASTICSEARCH_INDEX_PREFIX ?? 'socialflow-logs',
-      // Rotate index daily: socialflow-logs-YYYY.MM.DD
+      indexPrefix: process.env.ELASTICSEARCH_INDEX_PREFIX ?? 'media-analytics-logs',
+      // Rotate index daily: media-analytics-logs-YYYY.MM.DD
       indexSuffixPattern: 'YYYY.MM.DD',
       clientOpts: {
         node: config.ELASTICSEARCH_URL,

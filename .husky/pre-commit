@@ -2,7 +2,7 @@
 . "$(dirname -- "$0")/_/husky.sh"
 
 # Regenerate TypeScript client from OpenAPI spec and stage any changes
-npm run generate-client
-git add src/api/
+npm run generate-client --workspace frontend
+git add frontend/src/api/
 
 npx lint-staged

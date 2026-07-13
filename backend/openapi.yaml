@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "SocialFlow AI Dashboard API",
+    "title": "MediaAnalytics AI Dashboard API",
     "version": "1.0.0",
-    "description": "REST API for the SocialFlow AI Dashboard — social media scheduling, analytics, AI content tools, billing, and more."
+    "description": "REST API for the MediaAnalytics AI Dashboard — social media scheduling, analytics, AI content tools, billing, and more."
   },
   "servers": [
     { "url": "/api/v1", "description": "Current stable version" },

@@ -11,7 +11,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { trace, context, SpanStatusCode, SpanKind } from '@opentelemetry/api';
 
-const tracer = trace.getTracer('socialflow-http');
+const tracer = trace.getTracer('media-analytics-http');
 
 export function tracingMiddleware(req: Request, res: Response, next: NextFunction): void {
   const spanName = `${req.method} ${req.path}`;

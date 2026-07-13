@@ -1,11 +1,11 @@
 resource "aws_db_subnet_group" "main" {
-  name       = "socialflow-${var.env}-db-subnet"
+  name       = "media-analytics-${var.env}-db-subnet"
   subnet_ids = var.subnet_ids
-  tags       = { Name = "socialflow-${var.env}-db-subnet" }
+  tags       = { Name = "media-analytics-${var.env}-db-subnet" }
 }
 
 resource "aws_security_group" "rds" {
-  name   = "socialflow-${var.env}-rds-sg"
+  name   = "media-analytics-${var.env}-rds-sg"
   vpc_id = var.vpc_id
 
   ingress {
@@ -22,11 +22,11 @@ resource "aws_security_group" "rds" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = { Name = "socialflow-${var.env}-rds-sg" }
+  tags = { Name = "media-analytics-${var.env}-rds-sg" }
 }
 
 resource "aws_db_parameter_group" "main" {
-  name   = "socialflow-${var.env}-params"
+  name   = "media-analytics-${var.env}-params"
   family = "postgres15"
 
   parameter {
@@ -44,11 +44,11 @@ resource "aws_db_parameter_group" "main" {
     value = "200"
   }
 
-  tags = { Name = "socialflow-${var.env}-params" }
+  tags = { Name = "media-analytics-${var.env}-params" }
 }
 
 resource "aws_db_instance" "main" {
-  identifier             = "socialflow-${var.env}"
+  identifier             = "media-analytics-${var.env}"
   engine                 = "postgres"
   engine_version         = "15"
   instance_class         = var.instance_class

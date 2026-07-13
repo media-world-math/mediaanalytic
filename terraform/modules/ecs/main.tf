@@ -9,7 +9,7 @@ data "aws_iam_policy_document" "ecs_assume" {
 }
 
 resource "aws_iam_role" "task_execution" {
-  name               = "socialflow-${var.env}-ecs-exec"
+  name               = "media-analytics-${var.env}-ecs-exec"
   assume_role_policy = data.aws_iam_policy_document.ecs_assume.json
 }
 
@@ -19,7 +19,7 @@ resource "aws_iam_role_policy_attachment" "task_execution" {
 }
 
 resource "aws_iam_role" "task" {
-  name               = "socialflow-${var.env}-ecs-task"
+  name               = "media-analytics-${var.env}-ecs-task"
   assume_role_policy = data.aws_iam_policy_document.ecs_assume.json
 }
 
@@ -37,12 +37,12 @@ resource "aws_iam_role_policy" "task_s3" {
 }
 
 resource "aws_cloudwatch_log_group" "app" {
-  name              = "/ecs/socialflow-${var.env}"
+  name              = "/ecs/media-analytics-${var.env}"
   retention_in_days = var.env == "prod" ? 30 : 7
 }
 
 resource "aws_ecs_cluster" "main" {
-  name = "socialflow-${var.env}"
+  name = "media-analytics-${var.env}"
   setting {
     name  = "containerInsights"
     value = "enabled"
@@ -50,7 +50,7 @@ resource "aws_ecs_cluster" "main" {
 }
 
 resource "aws_ecs_task_definition" "app" {
-  family                   = "socialflow-${var.env}-app"
+  family                   = "media-analytics-${var.env}-app"
   network_mode             = "awsvpc"
   requires_compatibilities = ["FARGATE"]
   cpu                      = var.cpu
@@ -94,25 +94,25 @@ resource "aws_ecs_task_definition" "app" {
 }
 
 resource "aws_ssm_parameter" "database_url" {
-  name  = "/socialflow/${var.env}/DATABASE_URL"
+  name  = "/media-analytics/${var.env}/DATABASE_URL"
   type  = "SecureString"
   value = var.database_url
 }
 
 resource "aws_ssm_parameter" "redis_url" {
-  name  = "/socialflow/${var.env}/REDIS_URL"
+  name  = "/media-analytics/${var.env}/REDIS_URL"
   type  = "SecureString"
   value = var.redis_url
 }
 
 resource "aws_ssm_parameter" "jwt_secret" {
-  name  = "/socialflow/${var.env}/JWT_SECRET"
+  name  = "/media-analytics/${var.env}/JWT_SECRET"
   type  = "SecureString"
   value = var.jwt_secret
 }
 
 resource "aws_security_group" "alb" {
-  name   = "socialflow-${var.env}-alb-sg"
+  name   = "media-analytics-${var.env}-alb-sg"
   vpc_id = var.vpc_id
 
   ingress {
@@ -136,11 +136,11 @@ resource "aws_security_group" "alb" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = { Name = "socialflow-${var.env}-alb-sg" }
+  tags = { Name = "media-analytics-${var.env}-alb-sg" }
 }
 
 resource "aws_security_group" "app" {
-  name   = "socialflow-${var.env}-app-sg"
+  name   = "media-analytics-${var.env}-app-sg"
   vpc_id = var.vpc_id
 
   ingress {
@@ -157,11 +157,11 @@ resource "aws_security_group" "app" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = { Name = "socialflow-${var.env}-app-sg" }
+  tags = { Name = "media-analytics-${var.env}-app-sg" }
 }
 
 resource "aws_lb" "main" {
-  name               = "socialflow-${var.env}-alb"
+  name               = "media-analytics-${var.env}-alb"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb.id]
@@ -170,7 +170,7 @@ resource "aws_lb" "main" {
 }
 
 resource "aws_lb_target_group" "app" {
-  name        = "socialflow-${var.env}-tg"
+  name        = "media-analytics-${var.env}-tg"
   port        = var.container_port
   protocol    = "HTTP"
   vpc_id      = var.vpc_id
@@ -196,7 +196,7 @@ resource "aws_lb_listener" "http" {
 }
 
 resource "aws_ecs_service" "app" {
-  name            = "socialflow-${var.env}-app"
+  name            = "media-analytics-${var.env}-app"
   cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.app.arn
   desired_count   = var.desired_count

@@ -15,6 +15,6 @@ describe('Jest setup', () => {
   });
 
   it('supports Jest matchers', () => {
-    expect({ name: 'socialflow' }).toMatchObject({ name: expect.any(String) });
+    expect({ name: 'media-analytics' }).toMatchObject({ name: expect.any(String) });
   });
 });

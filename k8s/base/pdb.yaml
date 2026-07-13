@@ -1,9 +1,9 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: socialflow-backend
+  name: media-analytics-backend
 spec:
   maxUnavailable: 1
   selector:
     matchLabels:
-      app: socialflow-backend
+      app: media-analytics-backend

@@ -126,7 +126,7 @@ export async function testWebhook(req: AuthRequest, res: Response, next: NextFun
     await dispatchEvent(
       eventType as any,
       { test: true, triggeredBy: req.user!.id },
-      'socialflow-test',
+      'media-analytics-test',
     );
     res.json({ message: 'Test event dispatched' });
   } catch (err) {

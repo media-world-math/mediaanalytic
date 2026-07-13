@@ -6,7 +6,7 @@ import { filesPrunedTotal, filesArchivedTotal, dataPruningErrorsTotal } from '..
 import { runDataPruning } from '../retention/dataPruningService';
 
 const logger = createLogger('data-pruning-job');
-const tracer = trace.getTracer('socialflow-jobs');
+const tracer = trace.getTracer('media-analytics-jobs');
 
 const DATA_PRUNING_JOB_NAME = 'data-pruning-execution';
 const DATA_PRUNING_REPEAT_JOB_ID = 'data-pruning-repeat-scheduler';

@@ -109,7 +109,7 @@ class PagerDutyNotificationProvider implements NotificationProvider {
         payload: {
           summary: `${alert.service}: ${summary}`,
           severity: alert.severity === 'critical' ? 'critical' : 'warning',
-          source: 'SocialFlow Health Monitor',
+          source: 'MediaAnalytics Health Monitor',
           custom_details: alert.details || {},
           timestamp: alert.timestamp,
         },

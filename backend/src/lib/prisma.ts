@@ -6,7 +6,7 @@ import { config } from '../config/config';
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
-const tracer = trace.getTracer('socialflow-db');
+const tracer = trace.getTracer('media-analytics-db');
 
 // Models that support soft delete (have a deletedAt field)
 const SOFT_DELETE_MODELS = new Set(['User', 'Listing', 'Post', 'Organization', 'WebhookSubscription']);

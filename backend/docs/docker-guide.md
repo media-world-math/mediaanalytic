@@ -18,10 +18,10 @@ backend Dockerfile to avoid any ambiguity with the root-level `./Dockerfile`.
 
 ```bash
 # Latest
-docker build -f backend/Dockerfile backend/ -t socialflow-backend:latest
+docker build -f backend/Dockerfile backend/ -t media-analytics-backend:latest
 
 # With a specific tag
-docker build -f backend/Dockerfile backend/ -t socialflow-backend:1.0.0
+docker build -f backend/Dockerfile backend/ -t media-analytics-backend:1.0.0
 ```
 
 ## Run
@@ -30,7 +30,7 @@ docker build -f backend/Dockerfile backend/ -t socialflow-backend:1.0.0
 docker run --rm \
   -p 3001:3001 \
   --env-file .env \
-  socialflow-backend
+  media-analytics-backend
 ```
 
 All required environment variables must be supplied via `--env-file` or individual `-e` flags. See the [README](../README.md) for the full variable reference.
@@ -65,7 +65,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: socialflow
+      POSTGRES_DB: media-analytics
 
   redis:
     image: redis:7-alpine
@@ -74,7 +74,7 @@ services:
 ## Image size verification
 
 ```bash
-docker images socialflow-backend
+docker images media-analytics-backend
 ```
 
 Expected final image: **< 300 MB** (alpine base + production node_modules + compiled JS only).

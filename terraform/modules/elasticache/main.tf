@@ -1,10 +1,10 @@
 resource "aws_elasticache_subnet_group" "main" {
-  name       = "socialflow-${var.env}-cache-subnet"
+  name       = "media-analytics-${var.env}-cache-subnet"
   subnet_ids = var.subnet_ids
 }
 
 resource "aws_security_group" "redis" {
-  name   = "socialflow-${var.env}-redis-sg"
+  name   = "media-analytics-${var.env}-redis-sg"
   vpc_id = var.vpc_id
 
   ingress {
@@ -21,12 +21,12 @@ resource "aws_security_group" "redis" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = { Name = "socialflow-${var.env}-redis-sg" }
+  tags = { Name = "media-analytics-${var.env}-redis-sg" }
 }
 
 resource "aws_elasticache_replication_group" "main" {
-  replication_group_id = "socialflow-${var.env}"
-  description          = "SocialFlow Redis ${var.env}"
+  replication_group_id = "media-analytics-${var.env}"
+  description          = "MediaAnalytics Redis ${var.env}"
   node_type            = var.node_type
   num_cache_clusters   = var.env == "prod" ? 2 : 1
   port                 = 6379

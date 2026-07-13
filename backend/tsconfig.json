@@ -15,7 +15,7 @@
     "emitDecoratorMetadata": true,
     "types": ["node", "jest"],
     "paths": {
-      "@socialflow/shared": ["../packages/shared/src/index.ts"]
+      "@media-analytics/shared": ["../packages/shared/src/index.ts"]
     }
   },
   "include": ["src/**/*", "../packages/shared/src/**/*"],

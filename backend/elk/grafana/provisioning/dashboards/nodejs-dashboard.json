@@ -1,6 +1,6 @@
 {
-  "uid": "socialflow-nodejs",
-  "title": "SocialFlow — Node.js Runtime",
+  "uid": "media-analytics-nodejs",
+  "title": "MediaAnalytics — Node.js Runtime",
   "tags": ["nodejs", "performance", "memory"],
   "schemaVersion": 38,
   "refresh": "15s",

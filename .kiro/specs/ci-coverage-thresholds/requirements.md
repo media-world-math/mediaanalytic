@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This feature configures Jest to generate code coverage reports and enforces minimum coverage thresholds for all pull requests in the socialflow-ai-dashboard backend. The CI pipeline will fail if coverage drops below defined thresholds, publish coverage reports as GitHub Actions artifacts, and post a transparent coverage summary comment on every PR. The goal is to maintain code quality and give developers immediate, visible feedback on coverage impact for every change.
+This feature configures Jest to generate code coverage reports and enforces minimum coverage thresholds for all pull requests in the media-analytics backend. The CI pipeline will fail if coverage drops below defined thresholds, publish coverage reports as GitHub Actions artifacts, and post a transparent coverage summary comment on every PR. The goal is to maintain code quality and give developers immediate, visible feedback on coverage impact for every change.
 
 ## Glossary
 

@@ -1,9 +1,9 @@
 # Non-sensitive runtime configuration.
-# Sensitive values (DATABASE_URL, JWT_SECRET, etc.) go in socialflow-secrets.
+# Sensitive values (DATABASE_URL, JWT_SECRET, etc.) go in media-analytics-secrets.
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: socialflow-config
+  name: media-analytics-config
 data:
   NODE_ENV: "production"
   BACKEND_PORT: "3001"
@@ -13,7 +13,7 @@ data:
   JWT_EXPIRES_IN: "15m"
   JWT_REFRESH_EXPIRES_IN: "7d"
   LOG_LEVEL: "info"
-  OTEL_SERVICE_NAME: "socialflow-backend"
+  OTEL_SERVICE_NAME: "media-analytics-backend"
   OTEL_EXPORTER: "otlp"
   OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector.monitoring:4318/v1/traces"
   DATA_RETENTION_MODE: "archive"

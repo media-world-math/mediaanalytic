@@ -1,7 +1,7 @@
 /**
  * Standalone worker process entry point.
  *
- * Run by the socialflow-worker container (Dockerfile.worker).
+ * Run by the media-analytics-worker container (Dockerfile.worker).
  * The API server (server.ts) no longer starts these workers, so they
  * scale independently via the worker Kubernetes Deployment.
  */

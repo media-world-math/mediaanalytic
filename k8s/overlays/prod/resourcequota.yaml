@@ -1,8 +1,8 @@
 apiVersion: v1
 kind: ResourceQuota
 metadata:
-  name: socialflow-prod-quota
-  namespace: socialflow-prod
+  name: media-analytics-prod-quota
+  namespace: media-analytics-prod
 spec:
   hard:
     # Prod HPA max = 20 replicas × 1000m CPU / 1Gi memory — quota gives ~1.5× headroom

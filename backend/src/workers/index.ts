@@ -28,7 +28,7 @@ import { billingService } from '../services/BillingService';
 
 const logger = createLogger('workers');
 
-const workerTracer = trace.getTracer('socialflow-workers');
+const workerTracer = trace.getTracer('media-analytics-workers');
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 

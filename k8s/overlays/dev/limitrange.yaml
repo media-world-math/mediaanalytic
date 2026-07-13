@@ -1,8 +1,8 @@
 apiVersion: v1
 kind: LimitRange
 metadata:
-  name: socialflow-dev-limitrange
-  namespace: socialflow-dev
+  name: media-analytics-dev-limitrange
+  namespace: media-analytics-dev
 spec:
   limits:
     - type: Container

@@ -1,5 +1,5 @@
 {
-  "name": "socialflow-backend",
+  "name": "media-analytics-backend",
   "version": "1.0.0",
   "main": "dist/server.js",
   "scripts": {
@@ -9,8 +9,8 @@
     "build": "tsc",
     "test": "jest --runInBand",
     "test:mocks": "jest --selectProjects mocks --runInBand",
-    "test:db": "TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/socialflow_test jest --selectProjects db --runInBand",
-    "test:db:up": "docker compose -f docker-compose.test.yml up -d --wait && TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/socialflow_test npx prisma migrate deploy",
+    "test:db": "TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/media_analytics_test jest --selectProjects db --runInBand",
+    "test:db:up": "docker compose -f docker-compose.test.yml up -d --wait && TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/media_analytics_test npx prisma migrate deploy",
     "test:db:down": "docker compose -f docker-compose.test.yml down",
     "test:coverage": "jest --runInBand --coverage",
     "test:ci": "jest --runInBand --coverage --ci --forceExit",
@@ -40,7 +40,7 @@
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.5.0",
     "@prisma/instrumentation": "^7.5.0",
-    "@socialflow/shared": "*",
+    "@media-analytics/shared": "*",
     "@socket.io/redis-adapter": "^8.3.0",
     "@types/compression": "^1.8.1",
     "@types/opossum": "^8.1.9",

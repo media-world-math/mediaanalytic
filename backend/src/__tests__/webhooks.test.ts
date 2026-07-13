@@ -136,17 +136,17 @@ describe('attemptDelivery', () => {
     await attemptDelivery('del-1', url, secret, payload, 1);
 
     const [, options] = mockFetch.mock.calls[0] as [string, RequestInit];
-    expect((options.headers as Record<string, string>)['X-SocialFlow-Signature']).toBe(expectedSig);
+    expect((options.headers as Record<string, string>)['X-MediaAnalytics-Signature']).toBe(expectedSig);
   });
 
-  it('includes X-SocialFlow-Delivery header with delivery id', async () => {
+  it('includes X-MediaAnalytics-Delivery header with delivery id', async () => {
     mockFetch.mockResolvedValue({ ok: true, status: 200, text: async () => 'ok' });
     mockUpdate.mockResolvedValue({});
 
     await attemptDelivery('del-xyz', url, secret, payload, 1);
 
     const [, options] = mockFetch.mock.calls[0] as [string, RequestInit];
-    expect((options.headers as Record<string, string>)['X-SocialFlow-Delivery']).toBe('del-xyz');
+    expect((options.headers as Record<string, string>)['X-MediaAnalytics-Delivery']).toBe('del-xyz');
   });
 });
 
@@ -174,7 +174,7 @@ describe('retryPendingDeliveries', () => {
     await retryPendingDeliveries();
 
     const [, options] = mockFetch.mock.calls[0] as [string, RequestInit];
-    expect((options.headers as Record<string, string>)['X-SocialFlow-Signature']).toBe(expectedSig);
+    expect((options.headers as Record<string, string>)['X-MediaAnalytics-Signature']).toBe(expectedSig);
   });
 
   it('does NOT use the old secret after rotation', async () => {
@@ -197,7 +197,7 @@ describe('retryPendingDeliveries', () => {
     await retryPendingDeliveries();
 
     const [, options] = mockFetch.mock.calls[0] as [string, RequestInit];
-    expect((options.headers as Record<string, string>)['X-SocialFlow-Signature']).not.toBe(staleSignature);
+    expect((options.headers as Record<string, string>)['X-MediaAnalytics-Signature']).not.toBe(staleSignature);
   });
 });
 
@@ -229,7 +229,7 @@ describe('startWebhookWorker', () => {
       select: { subscription: { select: { secret: true } } },
     });
     const [, options] = mockFetch.mock.calls[0] as [string, RequestInit];
-    expect((options.headers as Record<string, string>)['X-SocialFlow-Signature']).toBe(expectedSig);
+    expect((options.headers as Record<string, string>)['X-MediaAnalytics-Signature']).toBe(expectedSig);
   });
 
   it('skips delivery when the delivery record no longer exists', async () => {

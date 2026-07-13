@@ -1,6 +1,6 @@
 # Kubernetes Manifests
 
-Kustomize-based deployment for the SocialFlow backend.
+Kustomize-based deployment for the MediaAnalytics backend.
 
 ```
 k8s/
@@ -70,9 +70,9 @@ at deploy time.
 2. Create the AWS Secrets Manager secret (one-time, per environment):
    ```bash
    aws secretsmanager create-secret \
-     --name socialflow/app \
+     --name media-analytics/app \
      --secret-string '{
-       "DATABASE_URL": "postgresql://user:pass@host:5432/socialflow",
+       "DATABASE_URL": "postgresql://user:pass@host:5432/media-analytics",
        "REDIS_HOST": "redis-host",
        "REDIS_PASSWORD": "",
        "JWT_SECRET": "<min-32-char-random-string>",
@@ -82,15 +82,15 @@ at deploy time.
      }'
    ```
 
-3. Annotate the `socialflow-backend` ServiceAccount with the IAM role ARN that has
-   `secretsmanager:GetSecretValue` on `socialflow/app`:
+3. Annotate the `media-analytics-backend` ServiceAccount with the IAM role ARN that has
+   `secretsmanager:GetSecretValue` on `media-analytics/app`:
    ```bash
-   kubectl annotate serviceaccount socialflow-backend \
-     eks.amazonaws.com/role-arn=arn:aws:iam::<ACCOUNT_ID>:role/socialflow-secrets-role \
+   kubectl annotate serviceaccount media-analytics-backend \
+     eks.amazonaws.com/role-arn=arn:aws:iam::<ACCOUNT_ID>:role/media-analytics-secrets-role \
      -n <namespace>
    ```
 
-4. Apply the overlay — ESO will create the `socialflow-secrets` Kubernetes Secret
+4. Apply the overlay — ESO will create the `media-analytics-secrets` Kubernetes Secret
    automatically and refresh it every hour.
 
 ### Prometheus Adapter (required for queue-depth HPA scaling)
@@ -109,7 +109,7 @@ helm install prometheus-adapter prometheus-community/prometheus-adapter \
 
 ## Image
 
-The Deployment references `socialflow-backend:latest`. This image is built
+The Deployment references `media-analytics-backend:latest`. This image is built
 exclusively from **`backend/Dockerfile`** (the canonical backend Dockerfile).
 The root `./Dockerfile` is reserved for a future frontend image and must not
 be used to build the backend.
@@ -117,14 +117,14 @@ be used to build the backend.
 Build the image manually:
 
 ```bash
-docker build -f backend/Dockerfile backend/ -t socialflow-backend:latest
+docker build -f backend/Dockerfile backend/ -t media-analytics-backend:latest
 ```
 
 Override the image tag per environment using a Kustomize `images:` patch or
 your CI pipeline:
 
 ```bash
-kustomize edit set image socialflow-backend=ghcr.io/org/socialflow-backend:v1.2.3
+kustomize edit set image media-analytics-backend=ghcr.io/org/media-analytics-backend:v1.2.3
 ```
 
 ## CI Checks

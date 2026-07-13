@@ -1,5 +1,5 @@
 resource "aws_iam_role" "terraform_executor" {
-  name = "socialflow-terraform-${var.env}-executor"
+  name = "media-analytics-terraform-${var.env}-executor"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -21,7 +21,7 @@ resource "aws_iam_role" "terraform_executor" {
 }
 
 resource "aws_iam_role_policy" "terraform_state_access" {
-  name = "socialflow-terraform-${var.env}-state-access"
+  name = "media-analytics-terraform-${var.env}-state-access"
   role = aws_iam_role.terraform_executor.id
 
   policy = jsonencode({
@@ -35,7 +35,7 @@ resource "aws_iam_role_policy" "terraform_state_access" {
           "s3:PutObject",
           "s3:DeleteObject"
         ]
-        Resource = "arn:aws:s3:::socialflow-terraform-state/env/${var.env}/*"
+        Resource = "arn:aws:s3:::media-analytics-terraform-state/env/${var.env}/*"
       },
       {
         Sid    = "S3ListBucket"
@@ -43,7 +43,7 @@ resource "aws_iam_role_policy" "terraform_state_access" {
         Action = [
           "s3:ListBucket"
         ]
-        Resource = "arn:aws:s3:::socialflow-terraform-state"
+        Resource = "arn:aws:s3:::media-analytics-terraform-state"
         Condition = {
           StringLike = {
             "s3:prefix" = "env/${var.env}/*"
@@ -59,7 +59,7 @@ resource "aws_iam_role_policy" "terraform_state_access" {
           "dynamodb:PutItem",
           "dynamodb:DeleteItem"
         ]
-        Resource = "arn:aws:dynamodb:*:*:table/socialflow-terraform-locks"
+        Resource = "arn:aws:dynamodb:*:*:table/media-analytics-terraform-locks"
         Condition = {
           StringEquals = {
             "dynamodb:LeadingKeys" = ["env/${var.env}"]
@@ -71,7 +71,7 @@ resource "aws_iam_role_policy" "terraform_state_access" {
 }
 
 resource "aws_iam_role_policy" "terraform_infrastructure_access" {
-  name = "socialflow-terraform-${var.env}-infrastructure-access"
+  name = "media-analytics-terraform-${var.env}-infrastructure-access"
   role = aws_iam_role.terraform_executor.id
 
   policy = jsonencode({
@@ -99,7 +99,7 @@ resource "aws_iam_role_policy" "terraform_infrastructure_access" {
         Resource = "*"
         Condition = {
           StringLike = {
-            "aws:SourceArn" = "arn:aws:rds:*:*:db/socialflow-${var.env}-*"
+            "aws:SourceArn" = "arn:aws:rds:*:*:db/media-analytics-${var.env}-*"
           }
         }
       },
@@ -112,7 +112,7 @@ resource "aws_iam_role_policy" "terraform_infrastructure_access" {
         Resource = "*"
         Condition = {
           StringLike = {
-            "aws:SourceArn" = "arn:aws:elasticache:*:*:cluster:socialflow-${var.env}-*"
+            "aws:SourceArn" = "arn:aws:elasticache:*:*:cluster:media-analytics-${var.env}-*"
           }
         }
       },
@@ -126,7 +126,7 @@ resource "aws_iam_role_policy" "terraform_infrastructure_access" {
         Resource = "*"
         Condition = {
           StringLike = {
-            "aws:SourceArn" = "arn:aws:ecs:*:*:cluster/socialflow-${var.env}-*"
+            "aws:SourceArn" = "arn:aws:ecs:*:*:cluster/media-analytics-${var.env}-*"
           }
         }
       },
@@ -143,7 +143,7 @@ resource "aws_iam_role_policy" "terraform_infrastructure_access" {
           "iam:DetachRolePolicy",
           "iam:PassRole"
         ]
-        Resource = "arn:aws:iam::*:role/socialflow-${var.env}-*"
+        Resource = "arn:aws:iam::*:role/media-analytics-${var.env}-*"
       }
     ]
   })

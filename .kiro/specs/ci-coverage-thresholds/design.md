@@ -2,7 +2,7 @@
 
 ## Overview
 
-This feature enforces minimum Jest code coverage thresholds for the `socialflow-ai-dashboard` backend, integrates coverage reporting into the GitHub Actions CI pipeline, and surfaces coverage results directly on pull requests. The design leverages Jest's built-in `coverageThreshold` configuration as the single source of truth, with the CI pipeline consuming that configuration without duplicating threshold values.
+This feature enforces minimum Jest code coverage thresholds for the `media-analytics` backend, integrates coverage reporting into the GitHub Actions CI pipeline, and surfaces coverage results directly on pull requests. The design leverages Jest's built-in `coverageThreshold` configuration as the single source of truth, with the CI pipeline consuming that configuration without duplicating threshold values.
 
 The existing `ci.yml` workflow already contains a `coverage` job skeleton. This design formalises and completes that job to fully satisfy all requirements.
 

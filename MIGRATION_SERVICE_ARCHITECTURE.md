@@ -32,7 +32,7 @@ const checksum = crypto.createHash('sha256')
 
 **Redis Hash with JSON values**
 ```typescript
-HSET socialflow:admin:migrations:metadata migrationName "{...metadata...}"
+HSET media-analytics:admin:migrations:metadata migrationName "{...metadata...}"
 ```
 
 **Structure:**
@@ -188,11 +188,11 @@ MIGRATION_LOCK_MAX_RETRIES = 300;             // Max 30 seconds total wait
 
 ```bash
 # Lock status
-EXISTS socialflow:admin:migrations:lock
+EXISTS media-analytics:admin:migrations:lock
 
 # Applied migrations count
-SCARD socialflow:admin:migrations:applied
+SCARD media-analytics:admin:migrations:applied
 
 # Metadata count
-HLEN socialflow:admin:migrations:metadata
+HLEN media-analytics:admin:migrations:metadata
 ```

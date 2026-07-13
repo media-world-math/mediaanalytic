@@ -86,8 +86,8 @@ function isCsrfTokenValidForSession(req: Request): boolean {
 const ALLOWED_ORIGINS: Record<string, string[]> = {
   development: ['http://localhost:3000', 'http://localhost:5173', 'http://127.0.0.1:3000'],
   test: ['http://localhost:3000', 'http://localhost:5173', 'http://127.0.0.1:3000'],
-  staging: ['https://staging.socialflow.app'],
-  production: ['https://socialflow.app', 'https://www.socialflow.app'],
+  staging: ['https://staging.media-analytics.app'],
+  production: ['https://media-analytics.app', 'https://www.media-analytics.app'],
 };
 
 function resolveAllowedOrigins(): string[] {
@@ -102,7 +102,7 @@ function resolveAllowedOrigins(): string[] {
 function originFromUrl(url: string): string | null {
   try {
     const parsed = new URL(url);
-    return parsed.origin; // e.g. "https://socialflow.app"
+    return parsed.origin; // e.g. "https://media-analytics.app"
   } catch {
     return null;
   }

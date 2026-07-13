@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-We currently support the following versions of SocialFlow AI Dashboard:
+We currently support the following versions of MediaAnalytics AI Dashboard:
 
 | Version | Supported          |
 | ------- | ------------------ |
@@ -13,7 +13,7 @@ We currently support the following versions of SocialFlow AI Dashboard:
 
 If you discover a security vulnerability within this project, please do not report it publicly. Instead, please report it via one of the following methods:
 
-1. **Email**: Send an email to [security@socialflow.ai](mailto:security@socialflow.ai).
+1. **Email**: Send an email to [security@media-analytics.ai](mailto:security@media-analytics.ai).
 2. **GitHub Private Advisory**: If you are a GitHub user, you can use the [Private Vulnerability Reporting](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-alerts/reporting-a-vulnerability-in-a-repository) feature on this repository.
 
 ### What to include in your report

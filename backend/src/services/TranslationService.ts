@@ -4,7 +4,7 @@ import {
   Translation,
   PreservedElement,
   SupportedLanguage,
-} from '@socialflow/shared';
+} from '@media-analytics/shared';
 
 /**
  * TranslationService - Backend translation service

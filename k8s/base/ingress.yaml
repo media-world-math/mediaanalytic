@@ -1,7 +1,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: socialflow-backend
+  name: media-analytics-backend
   annotations:
     nginx.ingress.kubernetes.io/proxy-body-size: "50m"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
@@ -11,13 +11,13 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: api.socialflow.example.com
+    - host: api.media-analytics.example.com
       http:
         paths:
           - path: /
             pathType: Prefix
             backend:
               service:
-                name: socialflow-backend
+                name: media-analytics-backend
                 port:
                   name: http

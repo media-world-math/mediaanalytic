@@ -6,7 +6,7 @@ spec:
   acme:
     # Let's Encrypt production ACME server
     server: https://acme-v02.api.letsencrypt.org/directory
-    email: ops@socialflow.example.com   # replace with your ops email
+    email: ops@media-analytics.example.com   # replace with your ops email
     privateKeySecretRef:
       # Secret to store the ACME account private key
       name: letsencrypt-prod-account-key

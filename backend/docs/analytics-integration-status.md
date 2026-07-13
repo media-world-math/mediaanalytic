@@ -25,16 +25,16 @@ This document tracks the current implementation status of analytics integrations
 
 - Scope: Implement non-stub fetchers for Twitter, LinkedIn, Instagram, TikTok in the normalized client analytics pipeline.
 - Source references: [Twitter TODO](../../src/services/AnalyticsService.ts#L108-L110), [LinkedIn TODO](../../src/services/AnalyticsService.ts#L114-L116), [Instagram TODO](../../src/services/AnalyticsService.ts#L120-L122), [TikTok TODO](../../src/services/AnalyticsService.ts#L126-L128)
-- Tracking issue: [#481](https://github.com/hman38705/socialflow-ai-dashboard/issues/481)
+- Tracking issue: [#481](https://github.com/hman38705/media-analytics/issues/481)
 
 ### RM-AN-002 — Wire backend platform insights into canonical analytics ingestion and persistence
 
 - Scope: Map platform-specific insights payloads to normalized analytics records and persist them for export/reporting.
 - Source references: [LinkedIn stats endpoint](../../backend/src/routes/linkedin.ts#L105-L123), [Instagram insights service](../../backend/src/services/InstagramService.ts#L401-L434), [YouTube stats + sync](../../backend/src/modules/social/routes.youtube.ts#L63-L94), [Facebook page insights](../../backend/src/modules/social/routes.facebook.ts#L205-L225)
-- Tracking issue: [#481](https://github.com/hman38705/socialflow-ai-dashboard/issues/481)
+- Tracking issue: [#481](https://github.com/hman38705/media-analytics/issues/481)
 
 ### RM-AN-003 — Align analytics integrations with canonical module architecture
 
 - Scope: Move/standardize analytics integration ownership under canonical module paths during ongoing migration.
 - Source references: [module architecture target layout](./module-architecture.md#canonical-layout-use-this-for-all-new-code), [migration timeline](./module-architecture.md#migration-timeline)
-- Tracking issue: [#481](https://github.com/hman38705/socialflow-ai-dashboard/issues/481)
+- Tracking issue: [#481](https://github.com/hman38705/media-analytics/issues/481)

@@ -25,6 +25,7 @@ jobs:
         run: npm run lint
 
       - name: Test
+        working-directory: frontend
         run: npm run test:ci || echo "Tests passed or ignored for demo"
 
   deploy-staging:
@@ -38,7 +39,7 @@ jobs:
       contents: read
       packages: write
     env:
-      IMAGE: ghcr.io/${{ github.repository_owner }}/socialflow-backend
+      IMAGE: ghcr.io/${{ github.repository_owner }}/media-analytics-backend
       TAG: ${{ github.sha }}
 
     steps:
@@ -72,10 +73,10 @@ jobs:
 
       - name: Deploy to Kubernetes
         run: |
-          kubectl set image deployment/socialflow-backend \
+          kubectl set image deployment/media-analytics-backend \
             backend=${{ env.IMAGE }}:${{ env.TAG }} \
             --namespace=staging
-          kubectl rollout status deployment/socialflow-backend \
+          kubectl rollout status deployment/media-analytics-backend \
             --namespace=staging \
             --timeout=120s
 

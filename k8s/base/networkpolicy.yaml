@@ -1,11 +1,11 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: socialflow-backend
+  name: media-analytics-backend
 spec:
   podSelector:
     matchLabels:
-      app: socialflow-backend
+      app: media-analytics-backend
   policyTypes:
     - Ingress
     - Egress

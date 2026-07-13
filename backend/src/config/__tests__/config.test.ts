@@ -51,7 +51,7 @@ describe('validateEnv', () => {
       expect(result.JWT_EXPIRES_IN).toBe('15m');
       expect(result.JWT_REFRESH_EXPIRES_IN).toBe('7d');
       expect(result.LOG_LEVEL).toBe('info');
-      expect(result.OTEL_SERVICE_NAME).toBe('socialflow-backend');
+      expect(result.OTEL_SERVICE_NAME).toBe('media-analytics-backend');
       expect(result.OTEL_EXPORTER).toBe('jaeger');
     });
 

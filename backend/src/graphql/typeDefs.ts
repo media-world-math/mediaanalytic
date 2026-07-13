@@ -1,7 +1,7 @@
 import { parse } from 'graphql';
 
 /**
- * GraphQL schema for SocialFlow.
+ * GraphQL schema for MediaAnalytics.
  *
  * Covers the two core domains exposed to the frontend:
  *   - User  — account identity and role

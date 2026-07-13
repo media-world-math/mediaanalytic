@@ -16,7 +16,7 @@ export interface GenerateContentResult {
 
 const logger = createLogger('ai-service');
 
-const tracer = trace.getTracer('socialflow-ai');
+const tracer = trace.getTracer('media-analytics-ai');
 
 /** Conservative character-count proxy for Gemini's input token limit (~1M tokens × ~4 chars/token). */
 const MAX_PROMPT_LENGTH = 4_000_000;

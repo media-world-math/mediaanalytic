@@ -116,7 +116,7 @@ export const testMultipleErrors = () => {
  * Expected Log Output:
  *
  * [server] INFO Testing uncaught exception handler in 3 seconds...
- * [server] INFO 🚀 SocialFlow Backend is running on http://localhost:3000
+ * [server] INFO 🚀 MediaAnalytics Backend is running on http://localhost:3000
  * [server] INFO Triggering uncaught exception now
  * [server] ERROR UNCAUGHT EXCEPTION - Application will terminate {
  *   error: "TEST: Uncaught exception - this should be logged and trigger shutdown",

@@ -112,7 +112,7 @@ npm run test:db:up
 If the schema itself is broken, reset and re-apply:
 
 ```bash
-TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/socialflow_test \
+TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/media_analytics_test \
   npx prisma migrate reset --force
 ```
 
@@ -123,7 +123,7 @@ TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/socialflow_test 
 The `test:db` script injects the variable automatically. If you run `jest --selectProjects db` directly, set it yourself:
 
 ```bash
-export TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/socialflow_test
+export TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5433/media_analytics_test
 npx jest --selectProjects db --runInBand
 ```
 

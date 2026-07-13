@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: socialflow-worker
+  name: media-analytics-worker
   labels:
-    app: socialflow-worker
+    app: media-analytics-worker
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: socialflow-worker
+      app: media-analytics-worker
   template:
     metadata:
       labels:
-        app: socialflow-worker
+        app: media-analytics-worker
     spec:
-      serviceAccountName: socialflow-backend
+      serviceAccountName: media-analytics-backend
       terminationGracePeriodSeconds: 300
       securityContext:
         runAsNonRoot: true
@@ -22,13 +22,13 @@ spec:
         fsGroup: 1000
       containers:
         - name: worker
-          image: socialflow-worker:latest
+          image: media-analytics-worker:latest
           imagePullPolicy: IfNotPresent
           envFrom:
             - configMapRef:
-                name: socialflow-config
+                name: media-analytics-config
             - secretRef:
-                name: socialflow-secrets
+                name: media-analytics-secrets
           lifecycle:
             preStop:
               exec:

@@ -1,23 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: socialflow-backend
+  name: media-analytics-backend
   labels:
-    app: socialflow-backend
+    app: media-analytics-backend
 spec:
   selector:
     matchLabels:
-      app: socialflow-backend
+      app: media-analytics-backend
   template:
     metadata:
       labels:
-        app: socialflow-backend
+        app: media-analytics-backend
       annotations:
         prometheus.io/scrape: "true"
         prometheus.io/port: "3001"
         prometheus.io/path: "/metrics"
     spec:
-      serviceAccountName: socialflow-backend
+      serviceAccountName: media-analytics-backend
       terminationGracePeriodSeconds: 300
       affinity:
         podAntiAffinity:
@@ -26,13 +26,13 @@ spec:
               podAffinityTerm:
                 labelSelector:
                   matchLabels:
-                    app: socialflow-backend
+                    app: media-analytics-backend
                 topologyKey: kubernetes.io/hostname
             - weight: 50
               podAffinityTerm:
                 labelSelector:
                   matchLabels:
-                    app: socialflow-backend
+                    app: media-analytics-backend
                 topologyKey: topology.kubernetes.io/zone
       securityContext:
         runAsNonRoot: true
@@ -40,14 +40,14 @@ spec:
         fsGroup: 1000
       initContainers:
         - name: migrate
-          image: socialflow-backend:latest
+          image: media-analytics-backend:latest
           imagePullPolicy: Always
           command: ["npx", "prisma", "migrate", "deploy"]
           envFrom:
             - configMapRef:
-                name: socialflow-config
+                name: media-analytics-config
             - secretRef:
-                name: socialflow-secrets
+                name: media-analytics-secrets
           resources:
             requests:
               cpu: 100m
@@ -57,16 +57,16 @@ spec:
               memory: 256Mi
       containers:
         - name: backend
-          image: socialflow-backend:latest
+          image: media-analytics-backend:latest
           imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 3001
           envFrom:
             - configMapRef:
-                name: socialflow-config
+                name: media-analytics-config
             - secretRef:
-                name: socialflow-secrets
+                name: media-analytics-secrets
           lifecycle:
             preStop:
               exec:

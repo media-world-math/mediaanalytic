@@ -92,7 +92,7 @@ function sign(secret: string, body: string): string {
 export async function dispatchEvent(
   eventType: WebhookEventType,
   data: Record<string, unknown>,
-  source = 'socialflow',
+  source = 'media-analytics',
 ): Promise<void> {
   const subscriptions = await prisma.webhookSubscription.findMany({
     where: { isActive: true, events: { has: eventType } },
@@ -170,8 +170,8 @@ export async function attemptDelivery(
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-SocialFlow-Signature': signature,
-        'X-SocialFlow-Delivery': deliveryId,
+        'X-MediaAnalytics-Signature': signature,
+        'X-MediaAnalytics-Delivery': deliveryId,
       },
       body: payload,
       signal: controller.signal,

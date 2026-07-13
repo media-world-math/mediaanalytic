@@ -255,7 +255,7 @@ export const bootstrap = async (exit?: (code: number) => void): Promise<void> =>
     }
 
     // Initialize job queue workers (email, payout, sync, notification, moderation)
-    // AI and social posting workers run in the separate socialflow-worker process
+    // AI and social posting workers run in the separate media-analytics-worker process
     logger.info('Initializing job queue workers...');
     initializeWorkers();
 
@@ -363,7 +363,7 @@ export const bootstrap = async (exit?: (code: number) => void): Promise<void> =>
 
     // Start HTTP server
     serverInstance = app.listen(PORT, () => {
-      logger.info(`🚀 SocialFlow Backend is running on http://localhost:${PORT}`);
+      logger.info(`🚀 MediaAnalytics Backend is running on http://localhost:${PORT}`);
       logger.info('📬 Job Queue System initialized');
     });
 

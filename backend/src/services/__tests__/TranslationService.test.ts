@@ -199,12 +199,12 @@ describe('TranslationService — preserved elements extraction', () => {
       });
 
     const result = await translationService.translate({
-      text: 'Hello #SocialFlow',
+      text: 'Hello #MediaAnalytics',
       sourceLanguage: 'en',
       targetLanguages: ['es'],
     });
 
-    expect(result.translations[0].text).toContain('#SocialFlow');
+    expect(result.translations[0].text).toContain('#MediaAnalytics');
   });
 
   it('returns preserved elements in result metadata', async () => {

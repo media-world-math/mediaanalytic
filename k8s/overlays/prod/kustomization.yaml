@@ -1,7 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-namespace: socialflow-prod
+namespace: media-analytics-prod
 
 resources:
   - ../../base
@@ -9,11 +9,11 @@ resources:
   - resourcequota.yaml
 
 # Pin the image to a CI-injected tag.
-# In CI, run: kustomize edit set image socialflow-backend=<registry>/socialflow-backend:<git-sha>
+# In CI, run: kustomize edit set image media-analytics-backend=<registry>/media-analytics-backend:<git-sha>
 images:
-  - name: socialflow-backend
-    newName: socialflow-backend
-    newTag: latest  # overridden by CI: kustomize edit set image socialflow-backend=<registry>/socialflow-backend:<git-sha>
+  - name: media-analytics-backend
+    newName: media-analytics-backend
+    newTag: latest  # overridden by CI: kustomize edit set image media-analytics-backend=<registry>/media-analytics-backend:<git-sha>
 
 patches:
   # 3 replicas, production-grade resources
@@ -21,7 +21,7 @@ patches:
       apiVersion: apps/v1
       kind: Deployment
       metadata:
-        name: socialflow-backend
+        name: media-analytics-backend
       spec:
         replicas: 3
         template:
@@ -40,7 +40,7 @@ patches:
       apiVersion: autoscaling/v2
       kind: HorizontalPodAutoscaler
       metadata:
-        name: socialflow-backend
+        name: media-analytics-backend
       spec:
         minReplicas: 3
         maxReplicas: 20
@@ -49,7 +49,7 @@ patches:
       apiVersion: policy/v1
       kind: PodDisruptionBudget
       metadata:
-        name: socialflow-backend
+        name: media-analytics-backend
       spec:
         minAvailable: 2
   # Extend grace period to 90 s in prod to cover longer queue drain times
@@ -57,7 +57,7 @@ patches:
       apiVersion: apps/v1
       kind: Deployment
       metadata:
-        name: socialflow-backend
+        name: media-analytics-backend
       spec:
         template:
           spec:
@@ -67,28 +67,28 @@ patches:
       apiVersion: networking.k8s.io/v1
       kind: Ingress
       metadata:
-        name: socialflow-backend
+        name: media-analytics-backend
         annotations:
           cert-manager.io/cluster-issuer: letsencrypt-prod
       spec:
         rules:
-          - host: api.socialflow.example.com
+          - host: api.media-analytics.example.com
             http:
               paths:
                 - path: /
                   pathType: Prefix
                   backend:
                     service:
-                      name: socialflow-backend
+                      name: media-analytics-backend
                       port:
                         name: http
         tls:
           - hosts:
-              - api.socialflow.example.com
-            secretName: socialflow-tls
+              - api.media-analytics.example.com
+            secretName: media-analytics-tls
 
 configMapGenerator:
-  - name: socialflow-config
+  - name: media-analytics-config
     behavior: merge
     literals:
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector.monitoring:4318/v1/traces

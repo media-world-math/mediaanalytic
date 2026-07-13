@@ -122,7 +122,7 @@ module.exports = {
       roots: ['<rootDir>/src'],
       testMatch: ['**/services/__tests__/AIService.circuitBreaker.test.ts'],
       moduleNameMapper: {
-        '^opossum$': '/workspaces/socialflow-ai-dashboard/node_modules/opossum/index.js',
+        '^opossum$': '/workspaces/media-analytics/node_modules/opossum/index.js',
         '^.*/lib/prisma$': '<rootDir>/src/__tests__/__mocks__/prisma.ts',
         '^.*/lib/logger$': '<rootDir>/src/__tests__/__mocks__/logger.ts',
         '^uuid$': sharedModuleNameMapper['^uuid$'],

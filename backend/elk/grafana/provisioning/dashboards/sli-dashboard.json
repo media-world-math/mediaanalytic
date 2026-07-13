@@ -1,6 +1,6 @@
 {
-  "uid": "socialflow-sli",
-  "title": "Socialflow API SLIs",
+  "uid": "media-analytics-sli",
+  "title": "MediaAnalytics API SLIs",
   "tags": ["sli", "performance"],
   "schemaVersion": 38,
   "refresh": "30s",

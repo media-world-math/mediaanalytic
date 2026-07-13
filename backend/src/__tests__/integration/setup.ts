@@ -12,7 +12,7 @@ process.env.JWT_SECRET = 'integration-test-secret-32-chars!!';
 process.env.JWT_REFRESH_SECRET = 'integration-refresh-secret-32ch';
 process.env.JWT_EXPIRES_IN = '15m';
 process.env.JWT_REFRESH_EXPIRES_IN = '7d';
-process.env.DATABASE_URL = 'postgresql://test:test@localhost:5432/socialflow_test';
+process.env.DATABASE_URL = 'postgresql://test:test@localhost:5432/media_analytics_test';
 process.env.TWITTER_API_KEY = 'test-key';
 process.env.TWITTER_API_SECRET = 'test-secret';
 

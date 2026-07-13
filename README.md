@@ -1,4 +1,4 @@
-# SocialFlow AI Dashboard — Backend
+# MediaAnalytics AI Dashboard — Backend
 
 ## Environment Variable Setup
 
@@ -59,7 +59,7 @@ DB_POOL_TIMEOUT=30       # seconds to wait for a free connection before erroring
 | `REDIS_DB`                      | `0`                                 | Redis database index                                                     |
 | `REDIS_PASSWORD`                | —                                   | Redis password (optional)                                                |
 | `LOG_LEVEL`                     | `info`                              | `error` \| `warn` \| `info` \| `http` \| `verbose` \| `debug` \| `silly` |
-| `OTEL_SERVICE_NAME`             | `socialflow-backend`                | OpenTelemetry service name                                               |
+| `OTEL_SERVICE_NAME`             | `media-analytics-backend`                | OpenTelemetry service name                                               |
 | `OTEL_EXPORTER`                 | `jaeger`                            | `jaeger` \| `honeycomb` \| `otlp`                                        |
 | `JAEGER_ENDPOINT`               | `http://localhost:14268/api/traces` | Jaeger collector URL                                                     |
 | `OTEL_EXPORTER_OTLP_ENDPOINT`   | `http://localhost:4318/v1/traces`   | OTLP endpoint                                                            |
@@ -96,7 +96,7 @@ Environment validation failed:
 
 ## Distributed Tracing (OpenTelemetry)
 
-Tracing is initialised in `src/tracing.ts` (frontend/shared) and `backend/src/tracing.ts` (backend server). Both files **must be imported before any other module** so auto-instrumentation patches are applied at load time.
+Tracing is initialised in `frontend/src/tracing.ts` (frontend/shared) and `backend/src/tracing.ts` (backend server). Both files **must be imported before any other module** so auto-instrumentation patches are applied at load time.
 
 ### Exporters
 
@@ -117,7 +117,7 @@ The backend selects the processor based on `OTEL_DEBUG`:
 | `false` (default) | `BatchSpanProcessor`  | Buffers spans; exports every 5 s or when the queue (512) is full. Low overhead — use in production. |
 | `true`            | `SimpleSpanProcessor` | Exports each span synchronously as it ends. High overhead — use only for local debugging.           |
 
-The frontend/shared `src/tracing.ts` always uses `BatchSpanProcessor`.
+The frontend/shared `frontend/src/tracing.ts` always uses `BatchSpanProcessor`.
 
 ### Debug flag
 
@@ -132,7 +132,7 @@ With `OTEL_DEBUG=true` every span export attempt, SDK lifecycle event, and inter
 ```bash
 OTEL_EXPORTER=otlp                              # or honeycomb
 OTEL_EXPORTER_OTLP_ENDPOINT=http://<collector>:4318/v1/traces
-OTEL_SERVICE_NAME=socialflow-backend
+OTEL_SERVICE_NAME=media-analytics-backend
 OTEL_DEBUG=false
 NODE_ENV=production
 ```
@@ -163,7 +163,7 @@ The backend's `SIGTERM` handler in `tracing.ts` is intentionally separate from t
 
 ## Database Backup Runbook
 
-The backup script is at `scripts/db-backup.ts`. It dumps the database with `pg_dump`, uploads the file to S3, then prunes objects older than 30 days.
+The backup script is at `backend/scripts/db-backup.ts`. It dumps the database with `pg_dump`, uploads the file to S3, then prunes objects older than 30 days.
 
 ### Prerequisites
 
@@ -198,7 +198,7 @@ AWS credentials are resolved by the SDK in the standard order: env vars (`AWS_AC
 ```bash
 DATABASE_URL="postgresql://user:pass@host:5432/db" \
 S3_BACKUP_BUCKET="my-backups" \
-npx ts-node scripts/db-backup.ts
+npx ts-node backend/scripts/db-backup.ts
 ```
 
 Expected output:

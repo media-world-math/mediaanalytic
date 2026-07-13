@@ -1,4 +1,4 @@
-# SocialFlow AI Dashboard — Issue Tracker
+# MediaAnalytics AI Dashboard — Issue Tracker
 
 > 40 detailed engineering issues derived from a full codebase audit (March 2026).
 > Each issue includes context, current behaviour, expected behaviour, and suggested implementation steps.
@@ -12,7 +12,7 @@
 **Labels:** security, kubernetes
 
 **Description:**  
-`k8s/base/secret.yaml` ships with `stringData` values such as `"change-me-min-32-chars"` for `JWT_SECRET` and `JWT_REFRESH_SECRET`, and a literal `postgresql://USER:PASS@HOST:5432/socialflow` for `DATABASE_URL`. A developer running `kubectl apply -k k8s/overlays/dev` without replacing these values will deploy a cluster with known-weak secrets.
+`k8s/base/secret.yaml` ships with `stringData` values such as `"change-me-min-32-chars"` for `JWT_SECRET` and `JWT_REFRESH_SECRET`, and a literal `postgresql://USER:PASS@HOST:5432/media-analytics` for `DATABASE_URL`. A developer running `kubectl apply -k k8s/overlays/dev` without replacing these values will deploy a cluster with known-weak secrets.
 
 **Current behaviour:** The file is committed with placeholder values and no admission-level guard prevents applying it verbatim.
 
@@ -147,9 +147,9 @@ The base `Ingress` has no TLS block. The prod overlay adds TLS via cert-manager,
 
 ---
 
-## Issue #8 — `src/components/WebhookManager.tsx` is an empty file
+## Issue #8 — `frontend/src/components/WebhookManager.tsx` is an empty file
 
-**Area:** `src/components/WebhookManager.tsx`  
+**Area:** `frontend/src/components/WebhookManager.tsx`  
 **Priority:** Medium  
 **Labels:** frontend, incomplete
 
@@ -161,8 +161,8 @@ The base `Ingress` has no TLS block. The prod overlay adds TLS via cert-manager,
 **Expected behaviour:** A `WebhookManager` component that lists registered webhooks, allows creation with endpoint URL + event type selection, shows delivery logs, and supports manual retrigger.
 
 **Steps:**
-1. Implement `WebhookManager.tsx` using the existing `src/api/services/WebhooksService.ts` client.
-2. Add event-type checkboxes sourced from `src/schemas/webhooks.ts`.
+1. Implement `WebhookManager.tsx` using the existing `frontend/src/api/services/WebhooksService.ts` client.
+2. Add event-type checkboxes sourced from `frontend/src/schemas/webhooks.ts`.
 3. Display last-delivery status and HTTP response code per webhook.
 4. Wire the component into the dashboard layout.
 
@@ -175,7 +175,7 @@ The base `Ingress` has no TLS block. The prod overlay adds TLS via cert-manager,
 **Labels:** backend, incomplete
 
 **Description:**  
-`backend/src/routes/predictive.ts` is 0 bytes. `backend/src/services/PredictiveService.ts` (17 KB) implements full predictive reach logic, and the frontend has `src/services/PredictiveService.ts`, `src/hooks/usePredictiveReach.ts`, and `src/components/dashboard/PredictiveReachDashboard.tsx`. The route file that would wire the service to HTTP is missing.
+`backend/src/routes/predictive.ts` is 0 bytes. `backend/src/services/PredictiveService.ts` (17 KB) implements full predictive reach logic, and the frontend has `frontend/src/services/PredictiveService.ts`, `frontend/src/hooks/usePredictiveReach.ts`, and `frontend/src/components/dashboard/PredictiveReachDashboard.tsx`. The route file that would wire the service to HTTP is missing.
 
 **Current behaviour:** All predictive reach API calls return 404.
 
@@ -383,11 +383,11 @@ When `DATA_PRUNING_ENABLED` is **not set** (undefined), `v` is `undefined`, and 
 **Labels:** kubernetes, reliability
 
 **Description:**  
-The base deployment uses `imagePullPolicy: IfNotPresent` and the image tag `socialflow-backend:latest`. The prod overlay does not override either. In production, `IfNotPresent` with `latest` means a node that already has a cached `latest` image will never pull the updated image after a new push, silently running stale code.
+The base deployment uses `imagePullPolicy: IfNotPresent` and the image tag `media-analytics-backend:latest`. The prod overlay does not override either. In production, `IfNotPresent` with `latest` means a node that already has a cached `latest` image will never pull the updated image after a new push, silently running stale code.
 
 **Current behaviour:** Production pods may run outdated images after a new release.
 
-**Expected behaviour:** Production should pin images to a specific digest or tag (e.g. `ghcr.io/org/socialflow-backend:v1.2.3@sha256:...`) and use `imagePullPolicy: Always` or digest-based pinning.
+**Expected behaviour:** Production should pin images to a specific digest or tag (e.g. `ghcr.io/org/media-analytics-backend:v1.2.3@sha256:...`) and use `imagePullPolicy: Always` or digest-based pinning.
 
 **Steps:**
 1. Add an `images:` block to the prod overlay kustomization that sets the image to a CI-injected tag.
@@ -497,7 +497,7 @@ During a rolling update Kubernetes removes the pod from the Service endpoints an
 
 ## Issue #25 — `package.json` at root and `backend/package.json` both exist; monorepo tooling is not configured
 
-**Area:** `/workspaces/socialflow-ai-dashboard/package.json`, `backend/package.json`  
+**Area:** `/workspaces/media-analytics/package.json`, `backend/package.json`  
 **Priority:** Medium  
 **Labels:** dx, infrastructure
 
@@ -542,7 +542,7 @@ The `v1` subdirectory under routes is referenced in `app.ts` (`import v1Router f
 **Labels:** infrastructure, dx
 
 **Description:**  
-Two Dockerfiles exist: one at the repo root and one in `backend/`. The k8s deployment references `socialflow-backend:latest` without specifying which Dockerfile builds it. If CI builds the root `Dockerfile` but the backend `Dockerfile` has different build steps (e.g. different Node version, different `COPY` paths), the deployed image may not match what developers test locally.
+Two Dockerfiles exist: one at the repo root and one in `backend/`. The k8s deployment references `media-analytics-backend:latest` without specifying which Dockerfile builds it. If CI builds the root `Dockerfile` but the backend `Dockerfile` has different build steps (e.g. different Node version, different `COPY` paths), the deployed image may not match what developers test locally.
 
 **Current behaviour:** Ambiguity about which Dockerfile is canonical for the backend image.
 
@@ -577,12 +577,12 @@ Neither overlay defines a `ResourceQuota` or `LimitRange` for its namespace. If 
 
 ## Issue #29 — `TranslationService` (backend) and `TranslationService` (frontend) are separate implementations with no shared types
 
-**Area:** `backend/src/services/TranslationService.ts`, `src/services/TranslationService.ts`  
+**Area:** `backend/src/services/TranslationService.ts`, `frontend/src/services/TranslationService.ts`  
 **Priority:** Medium  
 **Labels:** code-quality, dx
 
 **Description:**  
-Both the backend (`backend/src/services/TranslationService.ts`, 8 KB) and the frontend (`src/services/TranslationService.ts`, 19 KB) implement translation logic independently. The backend types (`backend/src/types/translation.ts`) and frontend types (`src/types/translation.ts`) are also separate files with overlapping but potentially divergent definitions.
+Both the backend (`backend/src/services/TranslationService.ts`, 8 KB) and the frontend (`frontend/src/services/TranslationService.ts`, 19 KB) implement translation logic independently. The backend types (`backend/src/types/translation.ts`) and frontend types (`frontend/src/types/translation.ts`) are also separate files with overlapping but potentially divergent definitions.
 
 **Current behaviour:** Type drift between frontend and backend translation contracts is possible and not caught at compile time.
 
@@ -597,7 +597,7 @@ Both the backend (`backend/src/services/TranslationService.ts`, 8 KB) and the fr
 
 ## Issue #30 — `PredictiveService` (frontend) duplicates ML scoring logic that belongs in the backend
 
-**Area:** `src/services/PredictiveService.ts` (23 KB)  
+**Area:** `frontend/src/services/PredictiveService.ts` (23 KB)  
 **Priority:** Medium  
 **Labels:** architecture, security
 
@@ -610,7 +610,7 @@ The frontend `PredictiveService.ts` (23 KB) contains substantial scoring and ML-
 
 **Steps:**
 1. Resolve Issue #9 (implement `backend/src/routes/predictive.ts`).
-2. Replace `src/services/PredictiveService.ts` with a thin wrapper around `src/api/services/` calls.
+2. Replace `frontend/src/services/PredictiveService.ts` with a thin wrapper around `frontend/src/api/services/` calls.
 3. Remove the duplicated scoring algorithms from the frontend bundle.
 
 ---
@@ -674,9 +674,9 @@ The repository has no `SECURITY.md` file. GitHub's security advisory feature and
 
 ---
 
-## Issue #34 — `perf-tests/load-test.js` hardcodes `http://localhost:3001`; cannot be run against staging/prod
+## Issue #34 — `backend/perf-tests/load-test.js` hardcodes `http://localhost:3001`; cannot be run against staging/prod
 
-**Area:** `perf-tests/load-test.js`  
+**Area:** `backend/perf-tests/load-test.js`  
 **Priority:** Low  
 **Labels:** testing, dx
 
@@ -690,7 +690,7 @@ The k6 load test script hardcodes `http://localhost:3001` as the target URL. It 
 **Steps:**
 1. Replace the hardcoded URL with `` `${__ENV.BASE_URL || 'http://localhost:3001'}` ``.
 2. Add a CI job that runs the load test against the staging URL after deployment.
-3. Document the `BASE_URL` variable in `perf-tests/README.md`.
+3. Document the `BASE_URL` variable in `backend/perf-tests/README.md`.
 
 ---
 
@@ -810,6 +810,6 @@ No `ServiceAccount` manifest exists in `k8s/base/`. Pods run with the `default` 
 
 **Steps:**
 1. Create `k8s/base/serviceaccount.yaml` with `automountServiceAccountToken: false`.
-2. Reference it in the deployment pod spec via `serviceAccountName: socialflow-backend`.
+2. Reference it in the deployment pod spec via `serviceAccountName: media-analytics-backend`.
 3. Add `serviceaccount.yaml` to `k8s/base/kustomization.yaml`.
 4. Verify no existing code relies on the in-cluster Kubernetes API token.

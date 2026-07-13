@@ -1,12 +1,12 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: socialflow-backend
+  name: media-analytics-backend
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: socialflow-backend
+    name: media-analytics-backend
   minReplicas: 2
   maxReplicas: 10
   metrics:
@@ -31,7 +31,7 @@ spec:
           name: bullmq_queue_waiting
           selector:
             matchLabels:
-              app: socialflow-backend
+              app: media-analytics-backend
         target:
           type: AverageValue
           averageValue: "50"
