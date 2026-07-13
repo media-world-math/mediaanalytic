@@ -1,4 +1,4 @@
-# MediaAnalytics AI Dashboard — Backend
+# MediaAnalytics AI Dashboard — Backend/Frontend
 
 ## Environment Variable Setup
 
