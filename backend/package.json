@@ -77,7 +77,7 @@
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
     "twilio": "^6.0.2",
-    "uuid": "^14.0.0",
+    "uuid": "^14.0.1",
     "winston": "^3.19.0",
     "winston-elasticsearch": "^0.19.0",
     "zod": "^4.3.6"
